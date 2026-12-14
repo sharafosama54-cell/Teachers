@@ -37,8 +37,8 @@ window.OFOQ_TEACHERS = [
     photo: ""
   },
   {
-    name: "إيمان الحلو",
-    fullName: "إيمان الحلو",
+    name: "إيمان الحو",
+    fullName: "إيمان الحو",
     subject: "اللغة الإنجليزية",
     subjectKey: "english",
     stages: "مرحلة التأسيس والمرحلة الابتدائية",

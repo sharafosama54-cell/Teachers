@@ -8,6 +8,8 @@
   document.documentElement.classList.add("js");
 
   var teachers = window.OFOQ_TEACHERS || [];
+  var config = window.OFOQ_CONFIG || {};
+  var registerUrl = config.registerUrl || "https://ofuq-center.free.je";
   var subjects = window.OFOQ_SUBJECTS || {};
   var grid = document.getElementById("teachers-grid");
   var filtersBox = document.getElementById("filters");
@@ -177,6 +179,7 @@
       var ar = hasArabic(t.motto);
       html += '<p class="bio__motto"' + (ar ? '' : ' lang="en" dir="ltr"') + '>' + escapeHTML(t.motto) + '</p>';
     }
+    html += '<a class="btn btn--gold bio__register" href="' + escapeHTML(registerUrl) + '">سجّل ابنك في ' + escapeHTML(t.subject) + '</a>';
     return html + '</div>';
   }
 
@@ -269,6 +272,9 @@
     }, { passive: true });
     update();
   }
+
+  /* توحيد رابط التسجيل في كل الأزرار من ملف data.js */
+  document.querySelectorAll("[data-register]").forEach(function (a) { a.href = registerUrl; });
 
   renderCards();
   renderFilters();

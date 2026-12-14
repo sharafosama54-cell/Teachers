@@ -154,7 +154,7 @@ h1, h2, h3, p { margin: 0; }
   padding-block: .3rem;
   transition: opacity .2s;
 }
-.site-nav a:not(.site-nav__call)::after {
+.site-nav a:not(.site-nav__call):not(.site-nav__register)::after {
   content: "";
   position: absolute;
   inset-inline: 0;
@@ -176,6 +176,17 @@ h1, h2, h3, p { margin: 0; }
   transition: background-color .25s var(--ease), color .25s var(--ease);
 }
 .site-nav__call:hover { background: var(--gold); color: var(--navy-950); }
+.site-nav__register {
+  padding: .5rem 1.2rem !important;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--navy-950) !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+  transition: background-color .25s var(--ease);
+}
+.site-nav__register::after { display: none; }
+.site-nav__register:hover { background: var(--gold-soft); }
 
 /* ---------------- البطل والأفق ---------------- */
 .hero {
@@ -696,6 +707,7 @@ h1, h2, h3, p { margin: 0; }
   text-align: center;
 }
 .bio__motto[lang="en"] { font-style: italic; }
+.bio__register { align-self: center; margin-top: .9rem; min-height: 46px; padding-block: .55rem; }
 
 .bio__close {
   position: absolute;
@@ -755,6 +767,7 @@ h1, h2, h3, p { margin: 0; }
   .bio__check { width: 17px; height: 17px; margin-top: .12rem; }
   .bio__check svg { width: 11px; height: 11px; }
   .bio__motto { padding-top: .7rem; font-size: .93rem; }
+  .bio__register { margin-top: .6rem; min-height: 42px; font-size: .92rem; width: 100%; }
   .bio__close { top: .8rem; inset-inline-end: .8rem; width: 38px; height: 38px; }
 }
 
@@ -790,7 +803,18 @@ h1, h2, h3, p { margin: 0; }
   font-weight: 500;
 }
 .closing__name span { letter-spacing: .14em; }
-.closing .btn { margin-top: 2rem; }
+.closing__text {
+  margin: 1rem auto 0;
+  max-width: 46ch;
+  color: rgba(255,255,255,.8);
+}
+.closing__actions {
+  margin-top: 1.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .9rem;
+}
 
 /* ---------------- التذييل ---------------- */
 .site-footer {
@@ -851,8 +875,8 @@ h1, h2, h3, p { margin: 0; }
   body { font-size: 1rem; }
   .brand__mark { width: 40px; height: 40px; }
   .brand__name { font-size: 1.05rem; }
-  .site-nav a:not(.site-nav__call) { display: none; }
-  .site-nav__call { font-size: .9rem; }
+  .site-nav a:not(.site-nav__register) { display: none; }
+  .site-nav__register { font-size: .92rem; padding: .45rem 1rem !important; }
   .hero { padding-bottom: 12rem; min-height: 0; }
   .horizon { height: 10rem; }
   .teachers__grid { grid-template-columns: minmax(0, 1fr); max-width: 360px; }

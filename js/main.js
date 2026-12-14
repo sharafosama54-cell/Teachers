@@ -149,34 +149,35 @@
   function hasArabic(str) { return /[\u0600-\u06FF]/.test(str); }
 
   function bodyHTML(t) {
-    var html = '<div class="bio__body">';
-    if (t.bio) html += '<p class="bio__lead">' + escapeHTML(t.bio) + '</p>';
+    var sections = t.sections || [];
+    var html = '<div class="bio__main">';
+    html += '<p class="bio__lead">' + escapeHTML(t.bio || "ستُضاف النبذة التعريفية للمعلمة قريبًا.") + '</p>';
     if (t.quote) html += '<blockquote class="bio__quote">' + escapeHTML(t.quote) + '</blockquote>';
 
-    (t.sections || []).forEach(function (sec) {
-      html += '<section class="bio__section"><h4>' + escapeHTML(sec.title) + '</h4>';
-      if (sec.items && sec.items.length) {
-        html += '<ul>' + sec.items.map(function (it) {
-          return '<li><span class="bio__check">' + CHECK_ICON + '</span><span>' + escapeHTML(it) + '</span></li>';
-        }).join("") + '</ul>';
-      } else if (sec.text) {
-        html += '<p>' + escapeHTML(sec.text) + '</p>';
-      }
-      html += '</section>';
-    });
-
-    html += '<section class="bio__section"><h4>المراحل الدراسية</h4><p>' + escapeHTML(t.stages) + '</p></section>';
-
-    if (!t.bio && !(t.sections || []).length) {
-      html += '<p class="bio__lead">ستُضاف النبذة التعريفية للمعلمة قريبًا.</p>';
+    if (sections.length) {
+      html += '<div class="bio__sections">';
+      sections.forEach(function (sec, i) {
+        // القسم الطويل أو الأخير المنفرد يأخذ عرض السطر كاملًا
+        var long = (sec.text && sec.text.length > 90) || (sec.items && sec.items.length > 3);
+        var lastAlone = sections.length % 2 === 1 && i === sections.length - 1;
+        html += '<section class="bio__section' + (long || lastAlone ? ' bio__section--wide' : '') + '"><h4>' + escapeHTML(sec.title) + '</h4>';
+        if (sec.items && sec.items.length) {
+          html += '<ul>' + sec.items.map(function (it) {
+            return '<li><span class="bio__check">' + CHECK_ICON + '</span><span>' + escapeHTML(it) + '</span></li>';
+          }).join("") + '</ul>';
+        } else if (sec.text) {
+          html += '<p>' + escapeHTML(sec.text) + '</p>';
+        }
+        html += '</section>';
+      });
+      html += '</div>';
     }
-    html += '</div>';
 
     if (t.motto) {
       var ar = hasArabic(t.motto);
       html += '<p class="bio__motto"' + (ar ? '' : ' lang="en" dir="ltr"') + '>' + escapeHTML(t.motto) + '</p>';
     }
-    return html;
+    return html + '</div>';
   }
 
   /* ---------- نافذة النبذة التعريفية ---------- */
@@ -196,13 +197,17 @@
         '<button type="button" class="bio__close" data-close aria-label="إغلاق النبذة">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
         '</button>' +
-        '<div class="bio__frame"><span class="teacher__glow" aria-hidden="true"></span>' + visualHTML(t, key) + '</div>' +
-        '<span class="bio__icon" aria-hidden="true">' + ICONS[key] + '</span>' +
-        '<h3 class="bio__name" id="bio-name">' + escapeHTML(t.fullName || t.name) + '</h3>' +
-        '<p class="teacher__subject">' + escapeHTML(t.subject) + '</p>' +
+        '<aside class="bio__side">' +
+          '<div class="bio__frame"><span class="teacher__glow" aria-hidden="true"></span>' + visualHTML(t, key) + '</div>' +
+          '<span class="bio__icon" aria-hidden="true">' + ICONS[key] + '</span>' +
+          '<div class="bio__id">' +
+            '<h3 class="bio__name" id="bio-name">' + escapeHTML(t.fullName || t.name) + '</h3>' +
+            '<p class="teacher__subject">' + escapeHTML(t.subject) + '</p>' +
+          '</div>' +
+          '<p class="bio__stages"><span class="teacher__stages-label">' + STAGES_ICON + 'المراحل الدراسية</span>' +
+            '<span>' + escapeHTML(t.stages) + '</span></p>' +
+        '</aside>' +
         bodyHTML(t);
-      var body = content.querySelector(".bio__body");
-      if (body) body.scrollTop = 0;
       lastTrigger = trigger || null;
       if (canModal) { dialog.showModal(); } else { dialog.setAttribute("open", ""); }
       document.documentElement.classList.add("has-dialog");

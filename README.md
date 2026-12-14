@@ -8,7 +8,7 @@
 ofoq-teachers/
 ├── index.html            الصفحة الرئيسية
 ├── css/
-│   ├── fonts.css         تعريف الخطوط المحلية (Tajawal و Reem Kufi)
+│   ├── fonts.css         تعريف الخطوط المحلية (Tajawal)
 │   └── style.css         التصميم والألوان والتجاوب
 ├── js/
 │   ├── data.js           بيانات المعلمات (عدّل هنا فقط)

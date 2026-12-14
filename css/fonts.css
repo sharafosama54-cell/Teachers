@@ -1,4 +1,4 @@
-/* خطوط محلية تعمل دون إنترنت: Tajawal للنصوص و Reem Kufi للعناوين */
+/* خط Tajawal محلي يعمل دون إنترنت */
 @font-face {
   font-family: "Tajawal";
   font-style: normal;
@@ -61,53 +61,5 @@
   font-weight: 800;
   font-display: swap;
   src: url("../assets/fonts/tajawal-latin-800-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122;
-}
-@font-face {
-  font-family: "Reem Kufi";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("../assets/fonts/reem-kufi-arabic-500-normal.woff2") format("woff2");
-  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFF;
-}
-@font-face {
-  font-family: "Reem Kufi";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("../assets/fonts/reem-kufi-latin-500-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122;
-}
-@font-face {
-  font-family: "Reem Kufi";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("../assets/fonts/reem-kufi-arabic-600-normal.woff2") format("woff2");
-  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFF;
-}
-@font-face {
-  font-family: "Reem Kufi";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("../assets/fonts/reem-kufi-latin-600-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122;
-}
-@font-face {
-  font-family: "Reem Kufi";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("../assets/fonts/reem-kufi-arabic-700-normal.woff2") format("woff2");
-  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFF;
-}
-@font-face {
-  font-family: "Reem Kufi";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("../assets/fonts/reem-kufi-latin-700-normal.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122;
 }

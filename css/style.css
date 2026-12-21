@@ -297,7 +297,7 @@ h1, h2, h3, p { margin: 0; }
 }
 
 /* ---------------- نبذة ---------------- */
-.about { padding: 5.5rem 0 4.5rem; }
+.about { padding: 4rem 0 4.5rem; }
 .about__grid {
   display: grid;
   grid-template-columns: 1.35fr 1fr;
@@ -338,7 +338,7 @@ h1, h2, h3, p { margin: 0; }
 }
 
 /* ---------------- إدارة المركز ---------------- */
-.admin { padding: 1rem 0 4.5rem; }
+.admin { padding: 5rem 0 1.5rem; }
 .admin__head { text-align: center; margin-bottom: 2.2rem; }
 .admin__head p { margin-top: .4rem; color: var(--muted); }
 .admin__list {

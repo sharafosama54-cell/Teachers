@@ -958,27 +958,3 @@ body::after {
 }
 @media print { body::after { opacity: .05; } }
 
-/* ---------------- زر واتساب العائم ---------------- */
-.wa-float {
-  position: fixed;
-  left: .6rem; /* الزاوية السفلية اليسرى، بعيدًا عن بداية النص العربي */
-  bottom: .6rem;
-  z-index: 60;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #25D366;
-  color: #fff;
-  box-shadow: 0 10px 24px -8px rgba(0, 26, 51, .55);
-  transition: transform .25s var(--ease), box-shadow .25s var(--ease);
-}
-.wa-float .wa-icon { width: 24px; height: 24px; margin: 0; }
-.wa-float:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 14px 28px -8px rgba(0, 26, 51, .6); }
-.wa-float:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-@media (max-width: 640px) {
-  .wa-float { width: 40px; height: 40px; left: .5rem; bottom: .5rem; }
-  .wa-float .wa-icon { width: 22px; height: 22px; }
-}
-@media print { .wa-float { display: none; } }

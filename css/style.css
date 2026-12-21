@@ -167,7 +167,10 @@ h1, h2, h3, p { margin: 0; }
 }
 .site-nav a:hover { opacity: 1; }
 .site-nav a:hover::after { transform: scaleX(1); }
-.site-nav__call {
+.site-nav a.site-nav__call {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
   padding: .45rem 1.1rem !important;
   border: 1.5px solid var(--gold);
   border-radius: 999px;
@@ -175,6 +178,8 @@ h1, h2, h3, p { margin: 0; }
   opacity: 1 !important;
   transition: background-color .25s var(--ease), color .25s var(--ease);
 }
+.wa-icon { width: 1.15em; height: 1.15em; flex: none; vertical-align: -.2em; margin-inline-end: .4em; }
+.site-nav__call .wa-icon { margin-inline-end: .35em; }
 .site-nav__call:hover { background: var(--gold); color: var(--navy-950); }
 .site-nav__register {
   padding: .5rem 1.2rem !important;

@@ -337,6 +337,49 @@ h1, h2, h3, p { margin: 0; }
   font-size: .95rem;
 }
 
+/* ---------------- إدارة المركز ---------------- */
+.admin { padding: 1rem 0 4.5rem; }
+.admin__head { text-align: center; margin-bottom: 2.2rem; }
+.admin__head p { margin-top: .4rem; color: var(--muted); }
+.admin__list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 760px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.4rem;
+}
+.admin__card {
+  padding: 1.8rem 1.5rem 1.6rem;
+  text-align: center;
+  background: var(--white);
+  border: 1px solid var(--navy-100);
+  border-top: 4px solid var(--gold);
+  border-radius: var(--radius-m);
+  box-shadow: 0 10px 30px -18px rgba(0, 49, 92, .35);
+}
+.admin__mark {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto .9rem;
+  border-radius: 50%;
+  background: var(--navy-900);
+  color: var(--gold-soft);
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 800;
+}
+.admin__name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--navy-900);
+}
+.admin__role { margin-top: .25rem; color: var(--gold-deep); font-weight: 700; }
+
 /* ---------------- المعلمات ---------------- */
 .teachers {
   position: relative;

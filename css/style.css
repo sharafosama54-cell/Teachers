@@ -939,3 +939,16 @@ h1, h2, h3, p { margin: 0; }
   }
   .js .reveal, .js .teacher { opacity: 1; transform: none; }
 }
+
+/* ---------------- العلامة المائية: شعار المركز خلف محتوى الصفحة ---------------- */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 40; /* فوق المحتوى وتحت الترويسة، ولا تستقبل النقرات */
+  pointer-events: none;
+  background: url("../assets/logo-mark.png") center 58% / min(70vw, 560px) no-repeat;
+  opacity: .07;
+  mix-blend-mode: multiply; /* يخفي خلفية الشعار الفاتحة */
+}
+@media print { body::after { opacity: .05; } }

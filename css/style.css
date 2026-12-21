@@ -344,46 +344,128 @@ h1, h2, h3, p { margin: 0; }
 
 /* ---------------- إدارة المركز ---------------- */
 .admin { padding: 5rem 0 1.5rem; }
-.admin__head { text-align: center; margin-bottom: 2.2rem; }
+.admin__head { text-align: center; margin-bottom: 2.6rem; }
 .admin__head p { margin-top: .4rem; color: var(--muted); }
+.admin__eyebrow {
+  display: inline-block;
+  margin-bottom: .5rem;
+  padding: .2rem .9rem;
+  border-radius: 999px;
+  background: rgba(237, 177, 46, .16);
+  color: var(--gold-deep);
+  font-size: .9rem;
+  font-weight: 700;
+}
 .admin__list {
   list-style: none;
   margin: 0 auto;
   padding: 0;
-  max-width: 760px;
+  max-width: 780px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.4rem;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.6rem;
 }
 .admin__card {
-  padding: 1.8rem 1.5rem 1.6rem;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 2.2rem 1.5rem 1.8rem;
   text-align: center;
   background: var(--white);
   border: 1px solid var(--navy-100);
-  border-top: 4px solid var(--gold);
   border-radius: var(--radius-m);
-  box-shadow: 0 10px 30px -18px rgba(0, 49, 92, .35);
+  box-shadow: 0 14px 34px -22px rgba(0, 49, 92, .45);
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease), border-color .45s var(--ease);
 }
+/* قوس كحلي في أعلى البطاقة يشبه أفق الشعار */
+.admin__card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 92px;
+  z-index: -1;
+  background: linear-gradient(180deg, var(--navy-900), var(--navy-700));
+  border-radius: 0 0 50% 50% / 0 0 38px 38px;
+}
+.admin__glow {
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  width: 220px;
+  height: 220px;
+  margin-left: -110px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(247, 220, 148, .55) 0%, rgba(237, 177, 46, 0) 65%);
+  opacity: .5;
+  transition: opacity .45s var(--ease), transform .45s var(--ease);
+}
+.admin__card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold-soft);
+  box-shadow: 0 26px 44px -24px rgba(0, 49, 92, .55);
+}
+.admin__card:hover .admin__glow { opacity: 1; transform: scale(1.15); }
+
+.admin__badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto .9rem;
+  animation: adminFloat 5s ease-in-out infinite;
+}
+.admin__card:nth-child(2) .admin__badge { animation-delay: -2.5s; }
+.admin__rays {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--gold);
+  animation: adminSpin 26s linear infinite;
+}
+.admin__card:hover .admin__rays { animation-duration: 6s; }
 .admin__mark {
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 64px;
-  margin: 0 auto .9rem;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
-  background: var(--navy-900);
-  color: var(--gold-soft);
+  background: radial-gradient(circle at 50% 35%, #FCE6A8 0%, var(--gold) 55%, var(--gold-deep) 100%);
+  color: var(--navy-950);
   font-family: var(--font-display);
-  font-size: 1.7rem;
+  font-size: 2rem;
   font-weight: 800;
+  box-shadow: 0 0 0 5px var(--white), 0 10px 22px -8px rgba(201, 142, 18, .7);
 }
 .admin__name {
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: 1.35rem;
   font-weight: 800;
   color: var(--navy-900);
 }
-.admin__role { margin-top: .25rem; color: var(--gold-deep); font-weight: 700; }
+.admin__line {
+  display: block;
+  width: 46px;
+  height: 3px;
+  margin: .55rem auto .5rem;
+  border-radius: 3px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform .8s var(--ease) calc(var(--delay, 0s) + .35s), width .4s var(--ease);
+}
+.admin__card.is-visible .admin__line { transform: scaleX(1); }
+.admin__card:hover .admin__line { width: 80px; }
+.admin__role { color: var(--gold-deep); font-weight: 700; }
+
+/* ظهور البطاقات: صعود مع تكبير خفيف وبالتتابع */
+.js .admin__card.reveal { transform: translateY(40px) scale(.94); }
+.js .admin__card.reveal.is-visible { transform: none; transition-delay: var(--delay, 0s); }
+.js .admin__card.reveal.is-visible:hover { transform: translateY(-8px); transition-delay: 0s; }
+
+@keyframes adminSpin { to { transform: rotate(360deg); } }
+@keyframes adminFloat { 50% { transform: translateY(-6px); } }
 
 /* ---------------- المعلمات ---------------- */
 .teachers {
